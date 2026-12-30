@@ -42,7 +42,7 @@ pfClass
 ## aToken — ксли не задан токен, то он формируется автоматически.
 ## aFieldName[_fieldName]
   ^if(!def $aToken){$aToken[^storage.generateToken[]]}
-  $result[<input type="hidden" name="^if(def $aFieldName){$aFieldName}{$fieldName}" value="$aToken" />]
+  $result[<input type="hidden" name="^if(def $aFieldName){$aFieldName}{$self.fieldName}" value="$aToken" />]
 
 @protect[aTokenVarname;aCode]
 ## Формирует token в переменной aTokenVarname и выполняет код

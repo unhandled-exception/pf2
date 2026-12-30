@@ -35,6 +35,8 @@
 ##
 
 @main[]
+# nolint:method-doc-marker
+
 # Для подключения пакетов в main используем функцию use.
 # Обязательно добавляем папку в которой находится программа.
   ^CLASS_PATH.append{./}
@@ -121,7 +123,7 @@ sqlite	$sqldriversdir/libparser3sqlite.so	-configure could not guess-
 $CLASS_PATH[^table::create{path}]
 
 @unhandled_exception[exception;stack]
-# Показываем сообщение об ошибке
+## Показываем сообщение об ошибке
 Unhandled Exception^if(def $exception.type){ ($exception.type)}
 Source: $exception.source
 Comment: $exception.comment

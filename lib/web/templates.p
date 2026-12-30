@@ -281,7 +281,7 @@ pfClass
     }
   }
 
-@GET_DEFAULT[aFileName]
+@GET_DEFAULT[aTemplateName]
   $result[^self.load[$aTemplateName]]
 
 @reset[aOptions]
@@ -322,7 +322,7 @@ locals
   }
 
 @GET_DEFAULT[aVarName]
-# Достает переменную из контекста
+## Достает переменную из контекста
   $result[^if(def $self.__LOCAL_CONTEXT__ && ^self.__LOCAL_CONTEXT__.contains[$aVarName]){$self.__LOCAL_CONTEXT__}{$self.__TEMPLATE__.context}]
   ^switch[$result.[$aVarName].CLASS_NAME]{
     ^case[int;double;bool]{$result($result.[$aVarName])}
@@ -333,7 +333,7 @@ locals
   $result[$self.__TEMPLATE__]
 
 @GET___CONTEXT__[]
-# Контект с переменными шаблона из контролера
+## Контект с переменными шаблона из контролера
   $result[^hash::create[$self.__TEMPLATE__.context]]
   ^result.add[$self.__LOCAL_CONTEXT__]
 

@@ -9,6 +9,9 @@ CommonPFSQLConnectionTests
 @BASE
 BaseTestSQLConnection
 
+@OPTIONS
+locals
+
 @setUp[]
   ^BASE:setUp[]
   $self.sut[$self.connection]
@@ -239,6 +242,9 @@ TestSQLite3SQLConnection
 @BASE
 CommonPFSQLConnectionTests
 
+@OPTIONS
+locals
+
 @GET_connectString[]
   $result[$self._sqliteConnectString]
 
@@ -267,6 +273,9 @@ TestMySQL57Connection
 @BASE
 CommonPFSQLConnectionTests
 
+@OPTIONS
+locals
+
 @GET_connectString[]
   $result[$self._mysql57ConnectString]
 
@@ -288,6 +297,9 @@ TestMySQL8Connection
 @BASE
 CommonPFSQLConnectionTests
 
+@OPTIONS
+locals
+
 @GET_connectString[]
   $result[$self._mysql8ConnectString]
 
@@ -308,6 +320,9 @@ TestPostgresConnection
 
 @BASE
 CommonPFSQLConnectionTests
+
+@OPTIONS
+locals
 
 @GET_connectString[]
   $result[$self._postgresConnectString]

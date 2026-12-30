@@ -69,12 +69,9 @@ pfClass
 @assignTags[aContent;aTags;aOptions]
 ## Тегирует контент по тегам
 ## aContent — string|int
-## aOptions.contentTableColumn[contentID] — имя колонки в таблице с контентом, содержащее ID
 ## aTags — string
 ## aOptions.mode[new|append] — заново протегировать контент или добавить теги к уже существующим
 ## aOptions.contentType
-## TODO:
-## aOptions.appendParents(false) - добавить родительские теги
   ^self.cleanMethodArgument[]
   $lTags[]
   ^switch[$aTags.CLASS_NAME]{
@@ -166,7 +163,7 @@ pfSQLTable
   ]
 
   ^self.addFields[
-    $.lowerTitle[$.expression[lower($title)] $.processor[tag_lower_title]]
+    $.lowerTitle[$.expression[lower($self.title)] $.processor[tag_lower_title]]
   ]
 
   $self._defaultOrderBy[$.sortOrder[asc] $.title[asc] $.tagID[asc]]
@@ -262,7 +259,7 @@ pfSQLTable
 ## aOptions.orderByTags(false)
   $result[^BASE:_allJoin[$aOptions]
     ^if(^aOptions.orderByTags.bool(false)){
-      join $self._tagging.tags.TE on ($tagID = $self._tagging.tags.tagID)
+      join $self._tagging.tags.TE on ($self.tagID = $self._tagging.tags.tagID)
     }
   ]
 

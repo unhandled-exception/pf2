@@ -65,12 +65,12 @@ locals
   }
 
 @defReadProperty[aPropertyName;aVarName] -> []
-# Добавляет свойство только для чтения.
+## Добавляет свойство только для чтения.
   $result[]
   ^self.defProperty[$aPropertyName;$aVarName]
 
 @defReadWriteProperty[aPropertyName;aVarName] -> []
-# Добавляет свойство для чтения/записи.
+## Добавляет свойство для чтения/записи.
   $result[]
   ^self.defProperty[$aPropertyName;$aVarName;full]
 
@@ -98,7 +98,7 @@ locals
 @firstdef[*aArgs]
 ## Возвращает первый попавшийся определенный (def) аргумент.
 ## Аналог coalesce из sql.
-  $result[$__VOID__]
+  $result[$void]
   ^aArgs.foreach[_;v]{
     ^if(def $v){
       $result[$v]
@@ -176,7 +176,7 @@ pfMixin
 ## Проверяет есть ли у объекта поле с именем aName.
   $lFields[^reflection:fields[$this]]
   $result(^lFields.contains[$aName])
-  ^if($result && !$_includeJunctionFields && $lFields.[$aName] is junction){
+  ^if($result && !$self._includeJunctionFields && $lFields.[$aName] is junction){
     $result(false)
   }
 
@@ -184,7 +184,7 @@ pfMixin
 ## Обходит все поля объекта.
   $lFields[^reflection:fields[$this]]
   $lForeach[^reflection:method[$lFields;foreach]]
-  $result[^lForeach[lKey;lValue]{^if(!$_includeJunctionFields && $lValue is junction){^continue[]}$caller.[$aKeyName][$lKey]$caller.[$aValueName][$lValue]$aCode}[$aSeparator]]
+  $result[^lForeach[lKey;lValue]{^if(!$self._includeJunctionFields && $lValue is junction){^continue[]}$caller.[$aKeyName][$lKey]$caller.[$aValueName][$lValue]$aCode}[$aSeparator]]
 
 #--------------------------------------------------------------------------------------------------
 
@@ -352,6 +352,7 @@ static
 ##                 помещаются горизонтально;
 ##             v — сформировать таблицу со столбцом piece, где части исходной строки
 ##                 помещаются вертикально (по-умолчанию).
+# nolint: method-doc-args
   ^if(def $regex){
     $table_split[^table::create{piece}]
     ^if(def $text){
@@ -1128,6 +1129,9 @@ pfRetry
 
 @BASE
 pfClass
+
+@OPTIONS
+locals
 
 @create[aOptions]
 ## aOptions.maxAttempts(3) — максимальное число повторов

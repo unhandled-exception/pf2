@@ -54,7 +54,6 @@ pfClass
 ##    hash: $.fileName[] или $.url
 ## aOptions.toFile[] — записать результат в файл.
 ## result[file] — возвращает файл или пустую строку, если задан aOptions.toFile
-## aOptions.args — дополнительные параметры для wkhtmltopdf
   $result[]
   ^self.cleanMethodArgument[]
 

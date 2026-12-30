@@ -169,7 +169,6 @@ locals
 
 @loadFromPath[aPath;aOptions]
 ## aOptions.filter[_test\.p^$]
-## aOptions.recursive(true)
   $aPath[^if(def $aPath){$aPath}{.}]
   $lFilter[^regex::create[^if(def $aOptions.filter){$aOptions.filter}{_test\.p^$}]]
 
@@ -452,7 +451,7 @@ pfTextTestsRunner
 locals
 
 @create[aOptions]
-## aOptions.steam
+## aOptions.stream[pfTestStdoutStream]
   $self.stream[^if(def $aOptions.stream){$aOptions.stream}{^pfTestStdoutStream::create[]}]
 
   $self._minMemoryLimit(4096)

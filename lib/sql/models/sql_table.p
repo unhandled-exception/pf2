@@ -95,7 +95,7 @@ pfClass
   ]
 
 @static:assignServer[aSQLConnection]
-# Чтобы можно было задать коннектор для всех объектов сразу.
+## Чтобы можно было задать коннектор для всех объектов сразу.
   $self._PFSQLTABLE_CSQL[$aSQLConnection]
 
 @static:assignBuilder[aSQLBuilder]
@@ -275,9 +275,9 @@ pfClass
   $result[$self._fieldsGroups]
 
 @GET_DEFAULT[aField]
-# Если нам пришло имя скоупа, то возвращаем таблицу со скоупом
-# Если нам пришло имя поля, то возвращаем имя поля в БД
-# Для сложных случаев поддерживаем альтернативный синтаксис f_fieldName.
+## Если нам пришло имя скоупа, то возвращаем таблицу со скоупом
+## Если нам пришло имя поля, то возвращаем имя поля в БД
+## Для сложных случаев поддерживаем альтернативный синтаксис f_fieldName.
   $result[]
   ^if(^self._scopes.contains[$aField]){
     $lScope[^hash::create[$self._defaultScope]]
@@ -533,7 +533,7 @@ pfClass
         $.fieldValueFunction[$self.fieldValue]
       ]
     }}
-  }[][$aSQLOptions]]
+  }]
 
 @modifyAllSQL[aOptions;aData]
 ## Возвращает текст запроса метода modifyAll
@@ -563,7 +563,7 @@ pfClass
       DELETE FROM ^if(def $self.SCHEMA){^self._builder.quoteIdentifier[$self.SCHEMA].}^self._builder.quoteIdentifier[$self.TABLE_NAME]
        WHERE ^self._allWhere[$aOptions]
     }}
-  }[][$aSQLOptions]]
+  }]
 
 #----- Private -----
 ## Методы с префиксом _all используются для построения частей выражений выборки.
@@ -1233,7 +1233,7 @@ pfClass
   }
 
 @_parseCSVString[aString]
-# $result[$.0[] $.1[] ...]
+## $result[$.0[] $.1[] ...]
   $result[^hash::create[]]
   ^aString.match[$self._PFSQLBUILDER_CSV_REGEX_][]{
     $lValue[^match.1.trim[right;,]]

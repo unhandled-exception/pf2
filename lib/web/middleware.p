@@ -25,7 +25,7 @@ pfMiddleware
 
 @processRequest[aAction;aRequest;aController;aProcessOptions] -> []
   $result[]
-  ^if(!def $result && $_appendSlash){
+  ^if(!def $result && $self._appendSlash){
     ^if(^aRequest.PATH.right(1) ne "/"
         && ($aRequest.method eq "get" || $aRequest.method eq "head")
     ){

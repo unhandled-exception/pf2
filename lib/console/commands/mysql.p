@@ -132,7 +132,7 @@ pfConsoleCommandWithSubcommands
   }
 
   $lFile[^aArgs.1.trim[]]
-  $lMysqldump[^file::exec[$self._mysqldumpBin;$lEnv;$lOptions]]
+  $lMysqldump[^file::exec[$self._mysqldumpBin;;$lOptions]]
   ^if($lMysqldump.status == 0){
     $lSchemaDump[^lMysqldump.text.match[\sauto_increment=\d+][ig][]]
     ^if(def $lFile){

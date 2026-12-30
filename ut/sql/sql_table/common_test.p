@@ -33,7 +33,7 @@ pfTestCase
     $.widget[none]
   ]
   ^self.assertHashEquals[
-    $sut.FIELDS.[test_field]
+    $self.sut.FIELDS.[test_field]
   ][
     $.name[test_field]
     $.plural[test_fields]
@@ -76,7 +76,7 @@ pfTestCase
   ]
 
   ^self.assertHashEquals[
-    $sut.FIELDS_GROUPS
+    $self.sut.FIELDS_GROUPS
   ][
     $.full[$.id(true) $.login(true) $.name(true) $.comment(true)]
     $.short[$.id(true) $.login(true)]
@@ -90,7 +90,7 @@ pfTestCase
     $.id[$.primary(true)]
   ]
 
-  ^self.assertEq["test_table"."id";$sut.PRIMARYKEY]
+  ^self.assertEq["test_table"."id";$self.sut.PRIMARYKEY]
 
 @test_sql_field_name[]
   ^self.sut.addFields[
