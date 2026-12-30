@@ -204,7 +204,7 @@ pfConsoleCommandWithSubcommands
   }
 
   $lFile[^aArgs.1.trim[]]
-  $lPgdump[^file::exec[$self._pgdumpBin;$lEnv;$lOptions]]
+  $lPgdump[^file::exec[$self._pgdumpBin;;$lOptions]]
   $response:status[$lPgdump.status]
 
   ^if($lPgdump.status == 0){
@@ -256,7 +256,7 @@ pfConsoleCommandWithSubcommands
   ^lOptions.append{-t}
   ^lOptions.append{$aArgs.1}
 
-  $lPgdump[^file::exec[$self._pgdumpBin;$lEnv;$lOptions]]
+  $lPgdump[^file::exec[$self._pgdumpBin;;$lOptions]]
   $response:status[$lPgdump.status]
 
   ^if($lPgdump.status == 0){
@@ -330,7 +330,7 @@ pfConsoleCommandWithSubcommands
   ^self.print[psql ^lOptions.foreach[_;v]{$v.opt}[ ]]
 
 @vacuum[aArgs;aSwitches]
-# Отключаем ограничения на запросы
+## Отключаем ограничения на запросы
   ^self.CSQL.void{SET statement_timeout = 0}
   ^self.CSQL.void{SET lock_timeout = 36000000}
 

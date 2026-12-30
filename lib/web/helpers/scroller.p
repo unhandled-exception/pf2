@@ -132,6 +132,7 @@ __AL_Scroller__
 locals
 
 # $Id: scroller.p,v 1.14 2005/08/16 07:54:59 misha Exp $
+# nolint: method-doc-marker
 
 @init[items_count;items_per_page;form_name;direction;page]
 # конструктор. первые 2 параметра обязательны.
@@ -165,7 +166,7 @@ $self.form_name[^if(def $form_name){$form_name}{page}]
 }
 $self.items_count(^items_count.int(0))
 $self.limit(^items_per_page.int(0))
-$self.page_count(^math:ceiling($self.items_count / $limit))
+$self.page_count(^math:ceiling($self.items_count / $self.limit))
 ^if(^direction.int(0) < 0){
   $self.current_page(^page.int($self.page_count))
   ^if($self.current_page > $self.page_count){
@@ -182,7 +183,7 @@ $self.page_count(^math:ceiling($self.items_count / $limit))
     $self.offset(0)
   }
   $self.direction(-1)
-  $self.first_page($page_count)
+  $self.first_page($self.page_count)
   $self.last_page(1)
 }{
   $self.current_page(^page.int(1))
@@ -204,6 +205,7 @@ $self.page_count(^math:ceiling($self.items_count / $limit))
 }
 
 @print[in_params]
+# nolint: implicit-self-field
 # выводит html постраничной навигации
 # принимает параметры (хеш)
 # $mode          тип вывода. сейчас умеет: html|xml
@@ -232,13 +234,13 @@ $self.page_count(^math:ceiling($self.items_count / $limit))
     $self.mode[$lparams.mode]
   }
   $nav_count(^lparams.nav_count.int(5))
-  $first_nav($current_page_number - $nav_count \ 2)
+  $first_nav($self.current_page_number - $nav_count \ 2)
   ^if($first_nav < 1){
     $first_nav(1)
   }
   $last_nav($first_nav + $nav_count - 1)
-  ^if($last_nav > $page_count){
-    $last_nav($page_count)
+  ^if($last_nav > $self.page_count){
+    $last_nav($self.page_count)
     $first_nav($last_nav - $nav_count)
     ^if($first_nav < 1){$first_nav(1)}
   }
@@ -248,41 +250,41 @@ $self.page_count(^math:ceiling($self.items_count / $limit))
     <$lparams.tag_name $lparams.tag_attr>
   }
   $title[^if(def $lparams.title){$lparams.title}{Страницы: }]
-  ^if($mode eq "html"){
+  ^if($self.mode eq "html"){
     $title
   }{
     <title>$title</title>
     ^if(def $lparams.left_divider){<left-divider>$lparams.left_divider</left-divider>}
     ^if(def $lparams.right_divider){<right-divider>$lparams.right_divider</right-divider>}
   }
-  ^if($current_page != $first_page){
+  ^if($self.current_page != $self.first_page){
     ^self.print_nav_item[back;^if(def $lparams.back_name){$lparams.back_name}{&larr^; Назад};$lparams.target_url;$url_separator;^eval($current_page - $direction)]
-    ^if($mode eq "html"){
+    ^if($self.mode eq "html"){
       ^if(def $lparams.left_divider){$lparams.left_divider}
     }
   }
   ^if($first_nav > 1){
-    ^self.print_nav_item[first;1;$lparams.target_url;$url_separator;$first_page]
+    ^self.print_nav_item[first;1;$lparams.target_url;$url_separator;$self.first_page]
     ^if($first_nav > 2){
       ^self.print_nav_item[separator;$separator]
     }
   }
   ^for[i]($first_nav;$last_nav){
     ^if($direction < 0){
-      $ipage($page_count - $i + 1)
+      $ipage($self.page_count - $i + 1)
     }{
       $ipage($i)
     }
-    ^self.print_nav_item[^if($ipage == $current_page){current};$i;$lparams.target_url;$url_separator;$ipage]
+    ^self.print_nav_item[^if($ipage == $self.current_page){current};$i;$lparams.target_url;$url_separator;$ipage]
   }
-  ^if($last_nav < $page_count){
-    ^if($last_nav < $page_count - 1){
+  ^if($last_nav < $self.page_count){
+    ^if($last_nav < $self.page_count - 1){
       ^self.print_nav_item[separator;$separator]
     }
-    ^self.print_nav_item[last;$page_count;$lparams.target_url;$url_separator;$last_page]
+    ^self.print_nav_item[last;$self.page_count;$lparams.target_url;$url_separator;$last_page]
   }
-  ^if($current_page != $last_page){
-    ^if($mode eq "html"){
+  ^if($self.current_page != $last_page){
+    ^if($self.mode eq "html"){
       ^if(def $lparams.right_divider){$lparams.right_divider}{|}
     }
     ^self.print_nav_item[forward;^if(def $lparams.forward_name){$lparams.forward_name}{Дальше&nbsp^;&rarr^;};$lparams.target_url;$url_separator;^eval($current_page + $direction)]
@@ -291,13 +293,13 @@ $self.page_count(^math:ceiling($self.items_count / $limit))
 }
 
 @print_nav_item[type;name;url;url_separator;page_num]
-# выводит элемент постраничной навигации
+## # выводит элемент постраничной навигации
 ^if($self.mode eq "html"){
   ^if($type eq "separator"){
     $result[$name]
   }{
     ^if($type ne "current" && def $page_num){
-      $result[<a href="^untaint[html]{^if(def $url){$url}{./}^if($page_num != $first_page){${url_separator}$form_name=$page_num}}"><span>$name</span></a>]]
+      $result[<a href="^untaint[html]{^if(def $url){$url}{./}^if($page_num != $self.first_page){${url_separator}$self.form_name=$page_num}}"><span>$name</span></a>]]
     }{
       $result[<span>$name</span>]
     }
@@ -306,7 +308,7 @@ $self.page_count(^math:ceiling($self.items_count / $limit))
   $result[<page
     ^if(def $type){ type="$type"}
     ^if($type ne "current" && def $page_num){
-      href="^untaint[xml]{^if(def $url){$url}{./}^if($page_num != $first_page){${url_separator}$form_name=$page_num}}"
+      href="^untaint[xml]{^if(def $url){$url}{./}^if($page_num != $self.first_page){${url_separator}$self.form_name=$page_num}}"
     }
     num="$name"
   />]

@@ -33,7 +33,7 @@ postgresql2	$parser3dir/lib/libparser3pgsql.so	libpq.so,$parser3dir/lib/system/l
 ]
 
 @unhandled_exception[exception;stack][locals]
-# Показываем сообщение об ошибке
+## Показываем сообщение об ошибке
 $result[Unhandled Exception^if(def $exception.type){ ($exception.type)}
 Source: $exception.source
 Comment: $exception.comment

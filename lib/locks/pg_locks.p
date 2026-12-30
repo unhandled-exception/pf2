@@ -10,8 +10,11 @@ pfPGLocksManager
 @BASE
 pfClass
 
+@OPTIONS
+locals
+
 @create[aCSQL]
-  ^self.assert(!def $aCSQLs)[Не задан класс для соединения с БД]
+  ^self.assert(def $aCSQL)[Не задан класс для соединения с БД]
   $self.CSQL[$aCSQL]
 
 @keyToPGLiteral[aKey]

@@ -12,7 +12,7 @@ locals
 @create[aOptions]
 ## aOptions.templateFolder — папка с шаблонами. Если не задана, определяем сами
 ## aOptions.maxSnippetLines(20) — количество строк в снипете. Если 0, то не показываем снипеты
-## aoptions.envType[] — тип окружения
+## aOptions.envType[] — тип окружения
   $aOptions[^hash::create[$aOptions]]
   $self._docRootRegex[^regex::create[^^(?:^taint[regex][$request:document-root])(.+?)^$][]]
 

@@ -51,7 +51,6 @@ pfTestCase
   ^self.assertEq[^json:string[$aActual;$.indent(true)];^json:string[$aExpected;$.indent(true)]]
 
 @createTestTable[aOptions]
-## aOptions.rows(20)
   ^self.fail[Not implemented]
 
 @fetchTestDatabaseSchema[]
@@ -85,7 +84,7 @@ pfTestCase
   }
 
 @_sqliteFetchTestDatabaseSchema[]
-# https://www.sqlite.org/schematab.html
+## https://www.sqlite.org/schematab.html
   ^connect[$self.connectString]{
     $result[^table::sql{
         select type, name, tbl_name

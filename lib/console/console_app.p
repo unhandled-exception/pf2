@@ -24,7 +24,7 @@ pfClass
 
   $self._argv[^if(def $aOptions.argv){$aOptions.argv}{$request:argv}]
   $self.args[^self._parseArgs[$self._argv]]
-  $self.name[$args.name]
+  $self.name[$self.args.name]
 
   $self.help[$aOptions.help]
   $self._maxHelpCommandLength(10)

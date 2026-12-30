@@ -39,7 +39,7 @@ pfClass
 ## aOptions.argName
   ^self.assert($aModel is pfSQLTable)[Модель "$aModel.CLASS_NAME" должна быть наследником pfSQLTable.]
   $aOptions[^hash::create[$aOptions]]
-  $aOptions.argName[^if(def $aOptions.agrName){$aOptions.argName}{$self._defaultArgName}]
+  $aOptions.argName[^if(def $aOptions.argName){$aOptions.argName}{$self._defaultArgName}]
   $result[^hash::create[]]
 
   ^aModel.FIELDS.foreach[k;v]{

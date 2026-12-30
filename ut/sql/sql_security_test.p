@@ -25,7 +25,7 @@ pfTestCase
   }
 
 @setUp[]
-# $self.connectString[] — setup in children
+## $self.connectString[] — setup in children
   $self.connection[^pfSQLConnection::create[$self.connectString;
     $.enableQueriesLog(true)
     $.enableMemoryCache(true)

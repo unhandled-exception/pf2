@@ -9,6 +9,9 @@ ORMPFSQLTableTests
 @BASE
 BaseTestSQLConnection
 
+@OPTIONS
+locals
+
 @setUp[]
   ^BASE:setUp[]
   $self.sut[^_TestUserModel::create[
@@ -250,7 +253,7 @@ BaseTestSQLConnection
 
   $lRes[^self.sut.aggregate[
     count(*) as total;
-    sum(case when $sut.userID % 5 = 0 then 1 else 0 end) as dividedBy5;
+    sum(case when $self.sut.userID % 5 = 0 then 1 else 0 end) as dividedBy5;
   ][
     $.orderBy[]
   ]]
@@ -271,7 +274,7 @@ BaseTestSQLConnection
 
   $lRes[^self.sut.aggregate[
     count(*) as total;
-    sum(case when $sut.userID % 5 = 0 then 1 else 0 end) as dividedBy5;
+    sum(case when $self.sut.userID % 5 = 0 then 1 else 0 end) as dividedBy5;
   ][
     $.orderBy[]
   ]]
@@ -294,7 +297,7 @@ BaseTestSQLConnection
 
   $lRes[^self.sut.aggregate[
     count(*) as total;
-    sum(case when $sut.userID % 5 = 0 then 1 else 0 end) as dividedBy5;
+    sum(case when $self.sut.userID % 5 = 0 then 1 else 0 end) as dividedBy5;
   ][
     $.orderBy[]
   ]]
@@ -316,7 +319,7 @@ BaseTestSQLConnection
 
   $lRes[^self.sut.aggregate[
     count(*) as total;
-    sum(case when $sut.userID % 5 = 0 then 1 else 0 end) as dividedBy5;
+    sum(case when $self.sut.userID % 5 = 0 then 1 else 0 end) as dividedBy5;
   ][
     $.asArray(true)
     $.orderBy[]
@@ -338,7 +341,7 @@ BaseTestSQLConnection
 
   $lRes[^self.sut.aggregate[
     count(*) as total;
-    sum(case when $sut.userID % 5 = 0 then 1 else 0 end) as dividedBy5;
+    sum(case when $self.sut.userID % 5 = 0 then 1 else 0 end) as dividedBy5;
   ][
     $.asHash(true)
     $.orderBy[]
@@ -362,7 +365,7 @@ BaseTestSQLConnection
   $lRes[^self.sut.aggregate[
     't1' as key;
     count(*) as total;
-    sum(case when $sut.userID % 5 = 0 then 1 else 0 end) as dividedBy5;
+    sum(case when $self.sut.userID % 5 = 0 then 1 else 0 end) as dividedBy5;
   ][
     $.asHashOn[key]
     $.orderBy[]

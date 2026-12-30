@@ -205,7 +205,7 @@ pfMiddleware
   }
 
 @processResponse[aAction;aRequest;aResponse;aController;aProcessOptions] -> [response]
-## aResponse.csrfCookieNeedsReset(false) — обновить серкрет в куке
+## aRequest.csrfCookieNeedsReset(false) — обновить серкрет в куке
   $result[$aResponse]
   ^if(^aRequest.csrfCookieNeedsReset.bool(false)){
 #   Если нам дали команду обновить куку, то обновляем секрет

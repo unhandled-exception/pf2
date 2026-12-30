@@ -525,7 +525,7 @@ locals
   }{
     $lParsedRouteTo[^aRouteTo.match[$self._pfRouterProcessorRegexp]]
     $result.routeTo[$lParsedRouteTo.2]
-    $result.processor[^self.createProcessor[$lParsedRouteTo.1;$lParsedRouteTo.2;$aOption]]
+    $result.processor[^self.createProcessor[$lParsedRouteTo.1;$lParsedRouteTo.2;$aOptions]]
     $result.as[^self.ifdef[$aOptions.as]{$result.routeTo}]
   }
   $result.as[^self.trimPath[$result.as]]
@@ -864,7 +864,7 @@ locals
 
 @process[aAction;aRequest;aPrefix;aOptions]
   ^if(def $self.httpMethod && $self.httpMethod ne $aRequest.method){
-    ^lController.abort(404)[Action "$lAction <${aRequest.method}>" not found.]
+    ^lController.abort(404)[Action "$aAction <${aRequest.method}>" not found.]
   }
   $result[^self.controller.[$self.functionName][$aRequest]]
 
@@ -1005,7 +1005,7 @@ locals
 
   $self.isAJAX(^self.ifdef[$aOptions.isAJAX](^self.headers.X_REQUESTED_WITH.pos[XMLHttpRequest] > -1))
 
-  $self.REMOTE_IP[^self.ifdef[$aOptions.REMOTE_IP]{$ENV.REMOTE_ADDR}]
+  $self.REMOTE_IP[^self.ifdef[$aOptions.REMOTE_IP]{$self.ENV.REMOTE_ADDR}]
   $self.DOCUMENT_ROOT[^self.ifcontains[$aOptions;DOCUMENT_ROOT]{$request:document-root}]
 
   $self.CHARSET[^self.ifdef[$aOptions.CHARSET]{$request:charset}]
@@ -1068,7 +1068,7 @@ locals
   $result(^self.__CONTEXT__.contains[$aName] || ^self.form.contains[$aName])
 
 @foreach[aKeyName;aValueName;aCode;aSeparator]
-  $lFields[^hash::create[$form]]
+  $lFields[^hash::create[$self.form]]
   ^lFields.add[$self.__CONTEXT__]
   $result[^lFields.foreach[k;v]{$caller.[$aKeyName][$k]$caller.[$aValueName][$v]$aCode}{$aSeparator}]
 
@@ -1251,9 +1251,9 @@ pfClass
 @create[aOptions]
 
 @processRequest[aAction;aRequest;aController;aProcessOptions] -> [response|null]
-# если ничего не возвращает, то продолжаем обработку, если возвращает pfResponse, то прерываем обработку и не зовем другие middleware.
+## если ничего не возвращает, то продолжаем обработку, если возвращает pfResponse, то прерываем обработку и не зовем другие middleware.
   $result[]
 
 @processResponse[aAction;aRequest;aResponse;aController;aProcessOptions] -> [response]
-# возвращает respone
+## возвращает respone
   $result[$aResponse]

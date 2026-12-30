@@ -412,8 +412,8 @@ pfModelTable
   $result[^self.modify[$aUserID;$.isActive(true)]]
 
 @makePasswordHash[aPassword;aSalt] -> [string]
-# https://manpages.debian.org/unstable/libcrypt-dev/crypt.5.en.html
-# https://unix.stackexchange.com/questions/690679/what-does-j9t-mean-in-yescrypt-from-etc-shadow
+## https://manpages.debian.org/unstable/libcrypt-dev/crypt.5.en.html
+## https://unix.stackexchange.com/questions/690679/what-does-j9t-mean-in-yescrypt-from-etc-shadow
   ^if(!def $aSalt){
     $aSalt[^switch[$self.passwordHashType]{
       ^case[apr1;DEFAULT]{^$apr1^$}
@@ -571,7 +571,7 @@ pfClass
 
 @new[aName;aTitle;aOptions] -> []
 ## Добавляет право в систему
-## aPermission[[group:]permission]
+## aName[[group:]permission]
 ## aOptions.section
   $result[]
   $aName[^self.processName[$aName]]
@@ -589,7 +589,7 @@ pfClass
 
 @group[aName;aTitle;aOptions] -> []
 ## Добавляет в систему группу
-## aOptions.section[hash<$.name[title]>]
+## aOptions.sections[hash<$.name[title]>]
   $result[]
   $aName[^self.processName[$aName]]
   ^self.assert(def $aName)[Не задано имя группы прав.]
@@ -608,8 +608,8 @@ pfClass
 @processName[aName] -> [string]
   $result[^aName.trim[both]]
   $result[^result.lower[]]
-  $result[^result.match[$_pnRegex1][][:]]
-  $result[^result.match[$_pnRegex2][][_]]
+  $result[^result.match[$self._pnRegex1][][:]]
+  $result[^result.match[$self._pnRegex2][][_]]
 
 @parsePermisson[aName] -> [$.permission $.group]
   $lPos(^aName.pos[:])
@@ -676,7 +676,7 @@ locals
 @fieldValue[aField;aValue]
 ## Обрабатывает поле permission. Вызывается автоматически методами модели
 ## Если нам передали таблицу или хеш, то сериализуем права в строку
-  ^if($aField is string){$aField[$_fields.[$aField]]}
+  ^if($aField is string){$aField[$self._fields.[$aField]]}
   ^switch[$aField.name]{
     ^case[permissions]{
       $result[^BASE:fieldValue[$aField;^self.permissionsToString[$aValue]]]
@@ -734,13 +734,13 @@ pfModelTable
   ^self.addFields[
 #   Виртуальное поле. Связь активна, если роль активна.
     $.isActive[
-      $.expression[(case when $usersModel.roles.isActive = 1 then 1 else 0 end)]
+      $.expression[(case when $self.usersModel.roles.isActive = 1 then 1 else 0 end)]
       $.processor[bool]
     ]
   ]
 
 @_allJoin[aOptions]
   $result[
-    join $usersModel.TE on ($usersModel.userID = $self.userID)
-    join $usersModel.roles.TE on ($usersModel.roles.roleID = $self.roleID)
+    join $self.usersModel.TE on ($self.usersModel.userID = $self.userID)
+    join $self.usersModel.roles.TE on ($self.usersModel.roles.roleID = $self.roleID)
   ]
